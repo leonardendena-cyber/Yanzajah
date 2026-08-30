@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>YANZ</title>
+
+<style>
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #0d0714;
+    color: white;
+}
+
+header {
+    text-align: center;
+    padding: 25px 15px;
+    background: #160d22;
+    border-bottom: 1px solid #6d28d9;
+}
+
+header h1 {
+    margin: 0;
+    color: #c084fc;
+    letter-spacing: 4px;
+}
+
+header p {
+    color: #a78bfa;
+    margin: 8px 0 0;
+}
+
+.container {
+    max-width: 600px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: #160d22;
+    border: 1px solid #3b1d5a;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 20px;
+}
+
+h2 {
+    color: #d8b4fe;
+}
+
+label {
+    display: block;
+    margin-bottom: 7px;
+    color: #d8b4fe;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 18px;
+    background: #0d0714;
+    color: white;
+    border: 1px solid #4c1d95;
+    border-radius: 10px;
+    outline: none;
+    font-size: 15px;
+}
+
+textarea {
+    height: 140px;
+    resize: none;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: #a855f7;
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 10px;
+    background: #7e22ce;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.secondary-button {
+    margin-top: 12px;
+    background: #25113d;
+    border: 1px solid #6d28d9;
+    color: #d8b4fe;
+}
+
+.delete-button {
+    background: #991b1b;
+    margin-top: 10px;
+}
+
+.logout-button {
+    background: #991b1b;
+    margin-bottom: 20px;
+}
+
+.rating-box {
+    margin-bottom: 18px;
+}
+
+.rating {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.rating input {
+    display: none;
+}
+
+.rating label {
+    font-size: 35px;
+    cursor: pointer;
+    color: #4c1d95;
+    width: auto;
+    margin-right: 5px;
+}
+
+.rating input:checked ~ label {
+    color: #fbbf24;
+}
+
+.rating label:hover,
+.rating label:hover ~ label {
+    color: #fbbf24;
+}
+
+.success {
+    background: #14532d;
+    color: #bbf7d0;
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.error {
+    background: #7f1d1d;
+    color: #fecaca;
+    padding: 13px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+.feedback-item {
+    background: #1a0e2b;
+    border: 1px solid #3b1d5a;
+    padding: 18px;
+    border-radius: 15px;
+    margin-bottom: 15px;
+}
+
+.feedback-item h3 {
+    color: #c084fc;
+    margin-top: 0;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 12px;
+    background: #4c1d95;
+    color: #e9d5ff;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.hidden {
+    display: none;
+}
+
+.rating-display {
+    color: #fbbf24;
+    font-size: 23px;
+}
+
+small {
+    color: #a78bfa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>YANZ</h1>
+    <p>Feedback Center</p>
+</header>
+
+
+<!-- USER -->
+
+<div id="userPage">
+
+<div class="container">
+
+<div class="card">
+
+<h2>Kirim Feedback</h2>
+
+<div id="message"></div>
+
+<form id="feedbackForm">
+
+<label>User</label>
+
+<input
+type="text"
+id="user"
+placeholder="Masukkan nama kamu"
+required
+>
+
+<label>Feedback</label>
+
+<textarea
+id="feedback"
+placeholder="Tulis feedback kamu..."
+required
+></textarea>
+
+
+<div class="rating-box">
+
+<label>Rating</label>
+
+<div class="rating">
+
+<input type="radio" name="rating" id="star5" value="5" required>
+<label for="star5">★</label>
+
+<input type="radio" name="rating" id="star4" value="4">
+<label for="star4">★</label>
+
+<input type="radio" name="rating" id="star3" value="3">
+<label for="star3">★</label>
+
+<input type="radio" name="rating" id="star2" value="2">
+<label for="star2">★</label>
+
+<input type="radio" name="rating" id="star1" value="1">
+<label for="star1">★</label>
+
+</div>
+
+</div>
+
+
+<button type="submit">
+KIRIM FEEDBACK
+</button>
+
+</form>
+
+
+<button
+class="secondary-button"
+onclick="showLogin()"
+>
+ADMIN
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- LOGIN -->
+
+<div id="loginPage" class="hidden">
+
+<div class="container">
+
+<div class="card">
+
+<h2>Admin Login</h2>
+
+<label>Username</label>
+
+<input
+type="text"
+id="username"
+placeholder="Username"
+>
+
+<label>Password</label>
+
+<input
+type="password"
+id="password"
+placeholder="Password"
+>
+
+<button onclick="login()">
+LOGIN
+</button>
+
+<button
+class="secondary-button"
+onclick="showUser()"
+>
+KEMBALI
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- ADMIN -->
+
+<div id="adminPage" class="hidden">
+
+<div class="container">
+
+<button
+class="logout-button"
+onclick="logout()"
+>
+LOGOUT
+</button>
+
+<div class="card">
+
+<h2>Dashboard YANZ</h2>
+
+<p id="totalFeedback">
+Total Feedback: 0
+</p>
+
+</div>
+
+<div id="feedbackList"></div>
+
+</div>
+
+</div>
+
+
+<script type="module">
+
+/* FIREBASE */
+
+import {
+    initializeApp
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-app.js";
+
+import {
+    getFirestore,
+    collection,
+    addDoc,
+    getDocs,
+    deleteDoc,
+    doc,
+    updateDoc,
+    query,
+    orderBy
+} from "https://www.gstatic.com/firebasejs/12.18.0/firebase-firestore.js";
+
+
+const firebaseConfig = {
+    apiKey: "AIzaSyCre46xX3uM_pnMxO441n7Hl3IKl2DHxWs",
+    authDomain: "yanz-f68e2.firebaseapp.com",
+    projectId: "yanz-f68e2",
+    storageBucket: "yanz-f68e2.firebasestorage.app",
+    messagingSenderId: "732989025172",
+    appId: "1:732989025172:web:10d57f9b094ca931ddbd81",
+    measurementId: "G-YVBHKX1WFE"
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const db = getFirestore(app);
+
+
+/* HALAMAN */
+
+window.showLogin = function() {
+
+    document
+    .getElementById("userPage")
+    .classList.add("hidden");
+
+    document
+    .getElementById("loginPage")
+    .classList.remove("hidden");
+
+};
+
+
+window.showUser = function() {
+
+    document
+    .getElementById("loginPage")
+    .classList.add("hidden");
+
+    document
+    .getElementById("userPage")
+    .classList.remove("hidden");
+
+};
+
+
+/* LOGIN */
+
+window.login = function() {
+
+    const username =
+    document.getElementById("username").value;
+
+    const password =
+    document.getElementById("password").value;
+
+
+    if (
+        username === "Ryansuka" &&
+        password === "Fameboy"
+    ) {
+
+        document
+        .getElementById("loginPage")
+        .classList.add("hidden");
+
+        document
+        .getElementById("adminPage")
+        .classList.remove("hidden");
+
+        tampilkanFeedback();
+
+    } else {
+
+        alert("Username atau password salah!");
+
+    }
+
+};
+
+
+/* LOGOUT */
+
+window.logout = function() {
+
+    document
+    .getElementById("adminPage")
+    .classList.add("hidden");
+
+    document
+    .getElementById("userPage")
+    .classList.remove("hidden");
+
+};
+
+
+/* KIRIM FEEDBACK */
+
+document
+.getElementById("feedbackForm")
+.addEventListener(
+"submit",
+async function(e) {
+
+    e.preventDefault();
+
+
+    const user =
+    document.getElementById("user").value;
+
+    const feedback =
+    document.getElementById("feedback").value;
+
+    const rating =
+    document.querySelector(
+        'input[name="rating"]:checked'
+    ).value;
+
+
+    try {
+
+        await addDoc(
+            collection(db, "feedback"),
+            {
+                user: user,
+                feedback: feedback,
+                rating: Number(rating),
+                status: "Baru",
+                tanggal: new Date().toISOString()
+            }
+        );
+
+
+        document
+        .getElementById("feedbackForm")
+        .reset();
+
+
+        document
+        .getElementById("message")
+        .innerHTML =
+        `
+        <div class="success">
+        ✓ Feedback berhasil dikirim!
+        </div>
+        `;
+
+
+        setTimeout(
+        function() {
+
+            document
+            .getElementById("message")
+            .innerHTML = "";
+
+        },
+        3000
+        );
+
+
+    } catch(error) {
+
+        document
+        .getElementById("message")
+        .innerHTML =
+        `
+        <div class="error">
+        Gagal mengirim feedback.
+        </div>
+        `;
+
+        console.error(error);
+
+    }
+
+}
+);
+
+
+/* TAMPILKAN FEEDBACK */
+
+async function tampilkanFeedback() {
+
+    const list =
+    document.getElementById("feedbackList");
+
+
+    list.innerHTML =
+    `
+    <div class="card">
+    Memuat feedback...
+    </div>
+    `;
+
+
+    try {
+
+        const q =
+        query(
+            collection(db, "feedback"),
+            orderBy("tanggal", "desc")
+        );
+
+
+        const snapshot =
+        await getDocs(q);
+
+
+        document
+        .getElementById("totalFeedback")
+        .innerHTML =
+        "Total Feedback: " +
+        snapshot.size;
+
+
+        let html = "";
+
+
+        if (
+            snapshot.empty
+        ) {
+
+            html =
+            `
+            <div class="card">
+            Belum ada feedback.
+            </div>
+            `;
+
+        }
+
+
+        snapshot.forEach(
+        function(item) {
+
+            const data =
+            item.data();
+
+
+            const stars =
+            "★".repeat(data.rating) +
+            "☆".repeat(5 - data.rating);
+
+
+            const tanggal =
+            new Date(
+                data.tanggal
+            ).toLocaleString();
+
+
+            html += `
+
+            <div class="feedback-item">
+
+            <h3>
+            👤 ${escapeHtml(data.user)}
+            </h3>
+
+
+            <p>
+            ${escapeHtml(data.feedback)}
+            </p>
+
+
+            <div class="rating-display">
+            ${stars}
+            </div>
+
+
+            <p>
+            <small>
+            ${data.rating}/5
+            </small>
+            </p>
+
+
+            <span class="status">
+            ${data.status}
+            </span>
+
+
+            <p>
+            <small>
+            ${tanggal}
+            </small>
+            </p>
+
+
+            <select
+            onchange="
+            ubahStatus(
+            '${item.id}',
+            this.value
+            )
+            "
+            >
+
+            <option
+            value="Baru"
+            ${data.status === "Baru" ? "selected" : ""}
+            >
+            Baru
+            </option>
+
+            <option
+            value="Dibaca"
+            ${data.status === "Dibaca" ? "selected" : ""}
+            >
+            Dibaca
+            </option>
+
+            <option
+            value="Selesai"
+            ${data.status === "Selesai" ? "selected" : ""}
+            >
+            Selesai
+            </option>
+
+            </select>
+
+
+            <button
+            class="delete-button"
+            onclick="
+            hapusFeedback(
+            '${item.id}'
+            )
+            "
+            >
+            HAPUS
+            </button>
+
+            </div>
+
+            `;
+
+        });
+
+
+        list.innerHTML = html;
+
+
+    } catch(error) {
+
+        console.error(error);
+
+        list.innerHTML =
+        `
+        <div class="card">
+        Gagal memuat feedback.
+        </div>
+        `;
+
+    }
+
+}
+
+
+/* UBAH STATUS */
+
+window.ubahStatus =
+async function(
+id,
+status
+) {
+
+    try {
+
+        await updateDoc(
+            doc(
+                db,
+                "feedback",
+                id
+            ),
+            {
+                status: status
+            }
+        );
+
+
+        tampilkanFeedback();
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert("Gagal mengubah status.");
+
+    }
+
+};
+
+
+/* HAPUS */
+
+window.hapusFeedback =
+async function(id) {
+
+    const yakin =
+    confirm(
+        "Yakin ingin menghapus feedback?"
+    );
+
+
+    if (!yakin) return;
+
+
+    try {
+
+        await deleteDoc(
+            doc(
+                db,
+                "feedback",
+                id
+            )
+        );
+
+
+        tampilkanFeedback();
+
+    } catch(error) {
+
+        console.error(error);
+
+        alert("Gagal menghapus feedback.");
+
+    }
+
+};
+
+
+/* AMANKAN TEKS */
+
+function escapeHtml(text) {
+
+    const div =
+    document.createElement("div");
+
+    div.textContent = text;
+
+    return div.innerHTML;
+
+}
+
+</script>
+
+</body>
+</html>
